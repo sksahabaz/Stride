@@ -1,6 +1,6 @@
 import { JSDOM } from "jsdom";
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { readdirSync, existsSync } from "node:fs";
 const dom = new JSDOM('<div id="root"></div>', {
   url: "https://stride.test/",
   pretendToBeVisual: true,
@@ -32,10 +32,10 @@ const click = async (name) =>
 const fill = (name, value) =>
   fireEvent.change(screen.getByLabelText(name), { target: { value } });
 await screen.findByText("New season drop");
-await screen.findByText("Court collection", {}, { timeout: 6500 });
+await screen.findByText("Colour drop", {}, { timeout: 6500 });
 await click("Pause slideshow");
 await new Promise((resolve) => setTimeout(resolve, 5200));
-assert.ok(screen.getByText("Court collection"));
+assert.ok(screen.getByText("Colour drop"));
 await click("Next collection");
 await screen.findByText("The street edit");
 await click("Play slideshow");
@@ -47,6 +47,23 @@ await screen.findByText("New season drop");
 console.log(
   "Hero autoplay, pause, resume, wraparound, arrows and dots passed.",
 );
+const cards = await screen.findAllByRole("article");
+assert.equal(cards.length, 16);
+for (const image of document.querySelectorAll("main img")) {
+  assert.ok(
+    existsSync("dist" + image.getAttribute("src")),
+    "Missing asset " + image.src,
+  );
+}
+const favorite = await screen.findByRole("button", {
+  name: /Wishlist Air Force.*LV8/,
+});
+fireEvent.click(favorite);
+await screen.findByRole("button", {
+  name: /Wishlist Air Force.*LV8/,
+  pressed: true,
+});
+fireEvent.click(favorite);
 await click(/Add to cart: Air Force.*LV8/);
 await click("7");
 await click("Add to bag");

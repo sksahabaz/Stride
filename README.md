@@ -29,8 +29,8 @@ Use fictional data only. Local storage holds the bag, selected coupon, wishlist 
 
 ## Design notes
 
-The two-row header follows Quickeee's arrangement of search, delivery, wishlist, bag and category navigation. The wide running campaign and tighter product grid give browsing a different pace from checkout, where a compact summary keeps the final price nearby. Smaller screens use a two-column catalog and a fixed payment action. Native buttons, dialogs and selects keep keyboard interaction straightforward.
+The two-row header follows Quickeee's arrangement of search, delivery, wishlist, bag and category navigation. The wide campaign photos and dark product grid give browsing a different pace from checkout, where a compact summary keeps the final price nearby. Smaller screens use a two-column catalog and a fixed payment action. Native buttons, dialogs and selects keep keyboard interaction straightforward.
 
 Catalog data and money rules live in src/store.js. Payment helpers live in src/payment.js. The React entry owns navigation and shared state. Page components receive state and actions as props. With more time I would add device screenshot tests, alternate shoe angles and individual size availability.
 
-The hero image was generated for the demo. Product images are local copies from the Superkicks public catalog at https://www.superkicks.in/products.json?limit=250. Prices, inventory, addresses and offers are examples. Confirm photo usage rights or replace product photos before public redistribution.
+The three temporary hero images in public/hero were generated from the supplied references. Product images are local copies from the Superkicks public catalog at https://www.superkicks.in/products.json?limit=250. Prices, inventory, addresses and offers are examples. Confirm photo usage rights or replace product photos before public redistribution.

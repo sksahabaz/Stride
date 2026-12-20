@@ -23,15 +23,15 @@ const slides = [
     end: "move.",
     copy: "Discover the latest in performance running.",
     type: "Running",
-    image: null,
+    image: "/hero/running.png",
   },
   {
-    label: "Court collection",
-    title: "Own the",
-    end: "court.",
-    copy: "Explore our basketball collection.",
-    type: "Basketball",
-    image: "/114.jpg",
+    label: "Colour drop",
+    title: "Bold",
+    end: "deals.",
+    copy: "Get 30% off or more on selected pairs.",
+    type: "Sale",
+    image: "/hero/drop.png",
   },
   {
     label: "The street edit",
@@ -39,7 +39,7 @@ const slides = [
     end: "icons.",
     copy: "Find your everyday sneakers.",
     type: "Sneakers",
-    image: "/118.jpg",
+    image: "/hero/street.png",
   },
 ];
 function Hero({ browse }) {
@@ -88,7 +88,12 @@ function Hero({ browse }) {
           aria-hidden="true"
           className={`heroArt slide${i}${i === index ? " active" : ""}`}
         >
-          {image && <img className="campaign" alt="" src={image} />}
+          <img
+            className="campaign"
+            alt=""
+            src={image}
+            fetchPriority={i === 0 ? "high" : "low"}
+          />
         </div>
       ))}
       <div className="campaignText">
