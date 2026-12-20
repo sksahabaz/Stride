@@ -34,3 +34,7 @@ The two-row header follows Quickeee's arrangement of search, delivery, wishlist,
 Catalog data and money rules live in src/store.js. Payment helpers live in src/payment.js. The React entry owns navigation and shared state. Page components receive state and actions as props. With more time I would add device screenshot tests, alternate shoe angles and individual size availability.
 
 The three temporary hero images in public/hero were generated from the supplied references. Product images are local copies from the Superkicks public catalog at https://www.superkicks.in/products.json?limit=250. Prices, inventory, addresses and offers are examples. Confirm photo usage rights or replace product photos before public redistribution.
+
+## Vercel
+
+Import this repository at its root. Vercel uses the Vite preset and builds the static dist directory with `npm run build`. No environment variables are required. Use Node 24 or Node 22.12 and later. The site uses hash routes so the server can serve the same entry point for the whole shopping flow.
