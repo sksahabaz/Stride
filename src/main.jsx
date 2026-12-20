@@ -1,7 +1,7 @@
 import React,{useEffect,useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Search,Heart,ShoppingBag,MapPin,ChevronDown,Check,Printer,X} from 'lucide-react'
-import '@fontsource-variable/manrope/latin.css'
+import '@fontsource-variable/manrope/index.css'
 import '@fontsource/anton/latin-400.css'
 import './style.css'
 import {calculate,merge,money} from './store'
