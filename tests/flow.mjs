@@ -47,7 +47,7 @@ await screen.findByText("New season drop");
 console.log(
   "Hero autoplay, pause, resume, wraparound, arrows and dots passed.",
 );
-await click(/Add Air Force.*LV8 to bag/);
+await click(/Add to cart: Air Force.*LV8/);
 await click("7");
 await click("Add to bag");
 await click("View bag");
@@ -92,7 +92,7 @@ console.log(
   "Five screens, invalid coupon, totals, failure, retry, and cleared bag passed.",
 );
 await click("Slides");
-await click("Add Hydro XI to bag");
+await click("Add to cart: Hydro XI");
 await click("8");
 await click("Add to bag");
 await click("View bag");

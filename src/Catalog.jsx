@@ -8,10 +8,11 @@ import {
   Plus,
   LayoutGrid,
   ArrowUpRight,
+  Truck,
   Pause,
   Play,
 } from "lucide-react";
-import { products, brands, sizes } from "./store";
+import { products, brands, sizes, deliveryDays } from "./store";
 import { Modal, Empty, Photo, Price } from "./ui";
 const categories = ["Sneakers", "Running", "Basketball", "Slides"];
 const slideDuration = 5000;
@@ -148,6 +149,56 @@ function Hero({ browse }) {
     </section>
   );
 }
+function ProductCard({ product, saved, onToggle, onOpen }) {
+  return (
+    <article className="product">
+      <button
+        className="picture"
+        aria-label={`View ${product.brand} ${product.name}`}
+        onClick={onOpen}
+      >
+        <img
+          className="pair"
+          src={`/pairs/${product.id}.jpg`}
+          alt=""
+          loading="lazy"
+        />
+        <Photo p={product} />
+        <span className="delivery">
+          <Truck size={15} />
+          {deliveryDays} days
+        </span>
+        <span className="sizeRange">
+          UK{" "}
+          <b>
+            {sizes[0]}–{sizes.at(-1)}
+          </b>
+        </span>
+      </button>
+      <button
+        className="heart"
+        aria-label={"Wishlist " + product.name}
+        aria-pressed={saved}
+        onClick={onToggle}
+      >
+        <Heart size={21} fill={saved ? "currentColor" : "none"} />
+      </button>
+      <button className="info" onClick={onOpen}>
+        <b className="brand">{product.brand}</b>
+        <span className="model">{product.name}</span>
+        <Price p={product} />
+      </button>
+      <button
+        className="quick"
+        aria-label={`Add to cart: ${product.name}`}
+        onClick={onOpen}
+      >
+        Add to cart
+      </button>
+    </article>
+  );
+}
+
 function ProductSheet({ p, close, add }) {
   const [size, pick] = useState(null);
   return (
@@ -248,7 +299,7 @@ export default function Catalog({
           </button>
         </div>
       </nav>
-      <main className="wrap">
+      <main className="wrap catalog">
         {home && <Hero browse={select} />}
         <div className="toolbar">
           <h2>
@@ -295,39 +346,13 @@ export default function Catalog({
         ) : (
           <div className="grid">
             {list.map((p) => (
-              <article key={p.id}>
-                <button className="picture" onClick={() => show(p)}>
-                  <Photo p={p} />
-                  {p.badge && (
-                    <span className={p.badge === "Bestseller" ? "hot" : ""}>
-                      {p.badge}
-                    </span>
-                  )}
-                </button>
-                <button
-                  className="heart"
-                  aria-label={"Wishlist " + p.name}
-                  aria-pressed={wishes.includes(p.id)}
-                  onClick={() => toggle(p.id)}
-                >
-                  <Heart
-                    size={19}
-                    fill={wishes.includes(p.id) ? "currentColor" : "none"}
-                  />
-                </button>
-                <button className="info" onClick={() => show(p)}>
-                  <b>{p.brand}</b>
-                  <span>{p.name}</span>
-                  <Price p={p} />
-                </button>
-                <button
-                  className="quick"
-                  aria-label={"Add " + p.name + " to bag"}
-                  onClick={() => show(p)}
-                >
-                  <Plus size={20} />
-                </button>
-              </article>
+              <ProductCard
+                key={p.id}
+                product={p}
+                saved={wishes.includes(p.id)}
+                onToggle={() => toggle(p.id)}
+                onOpen={() => show(p)}
+              />
             ))}
           </div>
         )}

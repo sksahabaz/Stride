@@ -13,7 +13,7 @@ import {
 import "@fontsource-variable/manrope/index.css";
 import "@fontsource/anton/latin-400.css";
 import "./style.css";
-import { calculate, merge, money } from "./store";
+import { calculate, merge, money, deliveryDays } from "./store";
 import Catalog from "./Catalog";
 import Bag from "./Bag";
 import Coupons from "./Coupons";
@@ -23,7 +23,7 @@ import { Empty } from "./ui";
 function Success({ order, home }) {
   const { id, date, method, bill } = order;
   const arrival = new Date(date);
-  arrival.setDate(arrival.getDate() + 3);
+  arrival.setDate(arrival.getDate() + deliveryDays);
   return (
     <section className="narrow success">
       <Check className="check" size={68} />

@@ -1,3 +1,4 @@
+export const deliveryDays = 3;
 export const products = [
   [
     118,
