@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   SlidersHorizontal,
   ArrowRight,
@@ -8,74 +8,138 @@ import {
   Plus,
   LayoutGrid,
   ArrowUpRight,
+  Pause,
+  Play,
 } from "lucide-react";
 import { products, brands, sizes } from "./store";
 import { Modal, Empty, Photo, Price } from "./ui";
 const categories = ["Sneakers", "Running", "Basketball", "Slides"];
+const slideDuration = 5000;
 const slides = [
-  [
-    "New season drop",
-    "Built to",
-    "move.",
-    "Discover the latest in performance running.",
-    "Running",
-  ],
-  [
-    "Court collection",
-    "Own the",
-    "court.",
-    "Explore our basketball collection.",
-    "Basketball",
-  ],
-  [
-    "The street edit",
-    "Street",
-    "icons.",
-    "Find your everyday sneakers.",
-    "Sneakers",
-  ],
+  {
+    label: "New season drop",
+    title: "Built to",
+    end: "move.",
+    copy: "Discover the latest in performance running.",
+    type: "Running",
+    image: null,
+  },
+  {
+    label: "Court collection",
+    title: "Own the",
+    end: "court.",
+    copy: "Explore our basketball collection.",
+    type: "Basketball",
+    image: "/114.jpg",
+  },
+  {
+    label: "The street edit",
+    title: "Street",
+    end: "icons.",
+    copy: "Find your everyday sneakers.",
+    type: "Sneakers",
+    image: "/118.jpg",
+  },
 ];
 function Hero({ browse }) {
-  const [index, set] = useState(0);
-  const [label, title, end, copy, type] = slides[index];
+  const [index, setIndex] = useState(0);
+  const [motion] = useState(() =>
+    window.matchMedia?.("(prefers-reduced-motion: reduce)"),
+  );
+  const [paused, setPaused] = useState(() => motion?.matches ?? false);
+  const [hidden, setHidden] = useState(document.hidden);
+  const [focused, setFocused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const { label, title, end, copy, type } = slides[index];
+  const canRotate = !paused && !hidden && !focused && !hovered;
+
+  useEffect(() => {
+    const visibilityChanged = () => setHidden(document.hidden);
+    const motionChanged = () => {
+      if (motion.matches) setPaused(true);
+    };
+    document.addEventListener("visibilitychange", visibilityChanged);
+    motion?.addEventListener("change", motionChanged);
+    return () => {
+      document.removeEventListener("visibilitychange", visibilityChanged);
+      motion?.removeEventListener("change", motionChanged);
+    };
+  }, [motion]);
+
+  // Start a fresh countdown after navigation or returning to the tab.
+  useEffect(() => {
+    if (!canRotate) return;
+    const timer = window.setTimeout(() => {
+      setIndex((index + 1) % slides.length);
+    }, slideDuration);
+    return () => window.clearTimeout(timer);
+  }, [index, canRotate]);
+
   return (
-    <section className={"hero slide" + index} aria-label="Featured collections">
-      {index > 0 && (
-        <img
-          className="campaign"
-          alt=""
-          src={index === 1 ? "/114.jpg" : "/118.jpg"}
-        />
-      )}
-      <div className="campaignText" key={index}>
-        <b className="eyebrow">
-          <i />
-          {label}
-        </b>
-        <h1>
-          {title} <em>{end}</em>
-        </h1>
-        <p>{copy}</p>
-        <button onClick={() => browse(type)}>
+    <section
+      className="hero"
+      aria-label="Featured collections"
+      aria-roledescription="carousel"
+    >
+      {slides.map(({ label: name, image }, i) => (
+        <div
+          key={name}
+          aria-hidden="true"
+          className={`heroArt slide${i}${i === index ? " active" : ""}`}
+        >
+          {image && <img className="campaign" alt="" src={image} />}
+        </div>
+      ))}
+      <div className="campaignText">
+        <div aria-live={canRotate ? "off" : "polite"} aria-atomic="true">
+          <div key={index} className="campaignCopy">
+            <b className="eyebrow">
+              <i />
+              {label}
+            </b>
+            <h1>
+              {title} <em>{end}</em>
+            </h1>
+            <p>{copy}</p>
+          </div>
+        </div>
+        <button
+          onClick={() => browse(type)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setHovered(true);
+          }}
+          onPointerLeave={() => setHovered(false)}
+        >
           Shop Now <ArrowUpRight size={19} />
         </button>
       </div>
       <div className="dots">
-        {slides.map(([name], i) => (
+        {slides.map(({ label: name }, i) => (
           <button
             aria-label={name}
             key={name}
             className={index === i ? "active" : ""}
-            onClick={() => set(i)}
+            aria-current={index === i ? "true" : undefined}
+            onClick={() => setIndex(i)}
           />
         ))}
       </div>
       <div className="arrows">
+        <button
+          aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+          onClick={() => setPaused(!paused)}
+        >
+          {paused ? <Play size={16} /> : <Pause size={16} />}
+        </button>
         {[-1, 1].map((n) => (
           <button
             key={n}
             aria-label={n === 1 ? "Next collection" : "Previous collection"}
-            onClick={() => set((index + n + 3) % 3)}
+            onClick={() =>
+              setIndex((index + n + slides.length) % slides.length)
+            }
           >
             {n === 1 ? <ArrowRight /> : <ArrowLeft />}
           </button>

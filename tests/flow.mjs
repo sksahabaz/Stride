@@ -1,7 +1,10 @@
 import { JSDOM } from "jsdom";
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
-const dom = new JSDOM('<div id="root"></div>', { url: "https://stride.test/" });
+const dom = new JSDOM('<div id="root"></div>', {
+  url: "https://stride.test/",
+  pretendToBeVisual: true,
+});
 const { window } = dom;
 for (const key of [
   "window",
@@ -28,6 +31,22 @@ const click = async (name) =>
   fireEvent.click(await screen.findByRole("button", { name }));
 const fill = (name, value) =>
   fireEvent.change(screen.getByLabelText(name), { target: { value } });
+await screen.findByText("New season drop");
+await screen.findByText("Court collection", {}, { timeout: 6500 });
+await click("Pause slideshow");
+await new Promise((resolve) => setTimeout(resolve, 5200));
+assert.ok(screen.getByText("Court collection"));
+await click("Next collection");
+await screen.findByText("The street edit");
+await click("Play slideshow");
+await screen.findByText("New season drop", {}, { timeout: 6500 });
+await click("Previous collection");
+await screen.findByText("The street edit");
+await click("New season drop");
+await screen.findByText("New season drop");
+console.log(
+  "Hero autoplay, pause, resume, wraparound, arrows and dots passed.",
+);
 await click(/Add Air Force.*LV8 to bag/);
 await click("7");
 await click("Add to bag");

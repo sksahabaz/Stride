@@ -15,7 +15,7 @@ Open the URL printed by Vite. Run `npm run build` for static hosting at the site
 
 ## Shopping flow
 
-- **#shop** — Find a pair by brand, category, price or search. Sale includes styles discounted at least 30%. Select a UK size to add it.
+- **#shop** — The hero rotates every five seconds. Pause or resume with the playback button. Reduced motion starts the carousel paused. Find a pair by brand, category, price or search. Sale includes styles discounted at least 30%. Select a UK size to add it.
 - **#bag** — Change size or quantity, move to wishlist, remove or undo. Duplicate product and size combinations merge.
 - **#coupons** — Pick one of six offers or enter a code. Offers use the discounted merchandise subtotal before delivery. Percentage savings round to whole rupees. Delivery costs ₹49 up to ₹999 and is free above that amount.
 - **#checkout** — Choose an address or add a temporary one. Test UPI with demo@upi or fail@upi for a failed transaction. Try the test card 4242 4242 4242 4242 with a future MM/YY, 123 and Test Shopper. Bank selection and UPI app selection simulate approval. Cash on delivery requires a payable amount under ₹5,000. Use the Hydro XI slides to test shipping and cash on delivery.

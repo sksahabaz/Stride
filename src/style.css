@@ -225,7 +225,7 @@ main.wrap {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #030303 url("/banner.png") right center/auto 100% no-repeat;
+  background: #030303;
   aspect-ratio: 3.45;
   color: white;
   display: flex;
@@ -233,8 +233,24 @@ main.wrap {
   padding: 0 5%;
   container-type: inline-size;
 }
+.heroArt {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  isolation: isolate;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+}
+.heroArt.active {
+  opacity: 1;
+}
+.slide0 {
+  background: #030303 url("/banner.png") right center/auto 100% no-repeat;
+}
+.campaignCopy {
+  animation: rise 0.45s ease-out;
+}
 .campaignText {
-  animation: rise 0.35s ease-out;
   margin-bottom: 1.1%;
 }
 .eyebrow {
@@ -302,6 +318,9 @@ em {
   width: 7px;
   height: 7px;
   background: #888;
+  transition:
+    width 0.4s,
+    background-color 0.4s;
   border-radius: 10px;
 }
 .dots .active:before {
@@ -316,7 +335,7 @@ em {
   width: 38px;
   border: 1px solid #ffffff90;
   border-radius: 50%;
-  background: #15151566;
+  background: #151515a6;
 }
 .arrows svg {
   width: 18px;
@@ -874,6 +893,8 @@ dialog h3 {
   }
   .hero {
     aspect-ratio: 2.75;
+  }
+  .slide0 {
     background-size: 96% auto;
     background-position: right center;
   }
@@ -923,6 +944,8 @@ dialog h3 {
     margin-top: 14px;
     align-items: end;
     padding: 0 5% 8%;
+  }
+  .slide0 {
     background-size: 165% auto;
     background-position: 81% top;
   }
