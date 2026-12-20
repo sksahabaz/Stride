@@ -1,40 +1,64 @@
 # Stride
 
-A frontend-only sneaker shop built with React, Vite, plain CSS, Lucide icons, Manrope and Anton. There is no API, server database, authentication flow or payment provider.
+**[Open the live store on Vercel ↗](https://stride-sneakers-sksahabaz.vercel.app/)** · [Run locally](#run-locally) · [Testing](#testing)
 
-## Local setup
+Stride is a responsive sneaker storefront built with React and Vite. Browse 16 styles, save favourites, compare offers and complete a simulated checkout. The entire demo runs in your browser.
 
-Use Node 22.12+ or Node 24 and npm. From the folder containing package.json run
+[![Stride running collection](public/hero/running.png)](https://stride-sneakers-sksahabaz.vercel.app/)
+
+## Try the five screens
+
+Start with an empty bag to follow this example. All payments are simulated. Use fictional details only.
+
+| Screen | What to try |
+| --- | --- |
+| **01 · Shop** | Search for **Air Force 1 ’07 LV8**, choose UK 7 and add it to your bag. |
+| **02 · Bag** | Increase the quantity to two. The subtotal updates to ₹17,998. |
+| **03 · Coupons** | Open **View offers** and apply `DOUBLEUP` to save ₹2,000. |
+| **04 · Checkout** | Choose a delivery address and enter `demo@upi` to simulate payment. |
+| **05 · Confirmation** | Check the ₹15,998 total, print or save the receipt, then return to the shop. |
+
+<details>
+<summary>More checkout scenarios</summary>
+
+- **Failed payment** — Enter `fail@upi`, then retry with `demo@upi`.
+- **Card** — Use `4242 4242 4242 4242`, a future expiry date, CVV `123` and the name `Test Shopper`.
+- **Net banking** — Select a bank to enable payment.
+- **Cash on delivery** — Available on totals under ₹5,000. One pair of Hydro XI slides costs ₹948 including delivery.
+
+</details>
+
+## Run locally
+
+Use Node.js 22.12+ or 24 with npm.
 
 ```sh
+git clone https://github.com/sksahabaz/Stride.git
+cd Stride
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Run `npm run build` for static hosting at the site root. Serve the contents of dist over HTTP. Hash routes handle refreshes without server rewrites.
+Open the local URL printed by Vite. No API keys or environment variables are required.
 
-## Shopping flow
+## Testing
 
-- **#shop** — The hero rotates every five seconds. Pause or resume with the playback button. Reduced motion starts the carousel paused. Find a pair by brand, category, price or search. Sale includes styles discounted at least 30%. Select a UK size to add it.
-- **#bag** — Change size or quantity, move to wishlist, remove or undo. Duplicate product and size combinations merge.
-- **#coupons** — Pick one of six offers or enter a code. Offers use the discounted merchandise subtotal before delivery. Percentage savings round to whole rupees. Delivery costs ₹49 up to ₹999 and is free above that amount.
-- **#checkout** — Choose an address or add a temporary one. Test UPI with demo@upi or fail@upi for a failed transaction. Try the test card 4242 4242 4242 4242 with a future MM/YY, 123 and Test Shopper. Bank selection and UPI app selection simulate approval. Cash on delivery requires a payable amount under ₹5,000. Use the Hydro XI slides to test shipping and cash on delivery.
-- **#success** — Print or save a receipt. Confirmation clears the bag immediately to avoid accidental duplicate orders. Continue shopping returns to the catalog.
+| Command | What it does |
+| --- | --- |
+| `npm test` | Checks bag updates, totals, coupon rules and payment validation. |
+| `npm run test:flow` | Builds the app and tests the carousel, shopping flow and payment retries with Testing Library and jsdom. |
+| `npm run build` | Creates the production files in `dist/` for Vercel. |
 
-Use fictional data only. Local storage holds the bag, selected coupon, wishlist and last receipt. New addresses and payment inputs stay in React memory. Receipts omit payment credentials.
+The flow tests cover interactions. Visual layout and touch controls still need device testing.
 
-## Checks
+## Design and implementation
 
-`npm test` runs Node tests for totals, offers, sizes and payment rules. `npm run test:flow` builds and exercises the production bundle with Testing Library and jsdom. jsdom uses a minimal dialog stub and does not render CSS. Check layout, keyboard focus and touch controls on devices before release.
+- **Responsive layout** — The mobile catalog uses two columns, and the checkout button stays within reach as you scroll. The carousel starts paused when reduced motion is enabled.
+- **Shared state** — [App navigation](src/main.jsx) uses hash routes so refreshes work on static hosting. The browser saves the bag, wishlist, selected coupon and last receipt. Payment inputs and new addresses stay in memory.
+- **Pricing and validation** — [Store rules](src/store.js) calculate discounts and delivery charges across screens. [Payment helpers](src/payment.js) validate demo inputs before checkout.
 
-## Design notes
+## Credits
 
-The two-row header follows Quickeee's arrangement of search, delivery, wishlist, bag and category navigation. The wide campaign photos and dark product grid give browsing a different pace from checkout, where a compact summary keeps the final price nearby. Smaller screens use a two-column catalog and a fixed payment action. Native buttons, dialogs and selects keep keyboard interaction straightforward.
+The hero images were generated from visual references. Product photos come from the [Superkicks catalog](https://www.superkicks.in/products.json?limit=250). Check image permissions before reusing them. Prices, stock and offers are sample data.
 
-Catalog data and money rules live in src/store.js. Payment helpers live in src/payment.js. The React entry owns navigation and shared state. Page components receive state and actions as props. With more time I would add device screenshot tests, alternate shoe angles and individual size availability.
-
-The three temporary hero images in public/hero were generated from the supplied references. Product images are local copies from the Superkicks public catalog at https://www.superkicks.in/products.json?limit=250. Prices, inventory, addresses and offers are examples. Confirm photo usage rights or replace product photos before public redistribution.
-
-## Vercel
-
-Import this repository at its root. Vercel uses the Vite preset and builds the static dist directory with `npm run build`. No environment variables are required. Use Node 24 or Node 22.12 and later. The site uses hash routes so the server can serve the same entry point for the whole shopping flow.
+Made with ❤️ by [sksahabaz](https://github.com/sksahabaz)
